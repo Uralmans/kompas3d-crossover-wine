@@ -46,6 +46,28 @@ Unhandled exception: unimplemented function vcomp140.dll._vcomp_for_dynamic_init
 
 Её `C:` — это каталог `drive_c`.
 
+## Быстрая настройка скриптом
+
+Репозиторий содержит только скрипты и документацию. DLL Microsoft, KOMPAS и
+содержимое бутылки сюда намеренно не включены: возьмите x64 `mscoree.dll` и
+`vcomp140.dll` из официальных пакетов, указанных ниже.
+
+После установки .NET Framework 4.8 x64 и KOMPAS выполните на Mac:
+
+```bash
+git clone https://github.com/Uralmans/kompas3d-crossover-wine.git
+cd kompas3d-crossover-wine
+chmod +x scripts/setup-kompas-crossover.sh
+./scripts/setup-kompas-crossover.sh \
+  "$HOME/Library/Application Support/CrossOver/Bottles/<ИМЯ_БУТЫЛКИ>" \
+  /путь/к/mscoree.dll \
+  /путь/к/vcomp140.dll_amd64
+```
+
+Скрипт сохраняет резервные копии, копирует x64 `MDIHost.dll`, задаёт нужные
+DLL overrides и применяет toast-патч. Последний строго проверяет SHA-256:
+при другой версии KOMPAS файл не изменяется.
+
 ## 1. Получить native `mscoree.dll` x64
 
 В тесте использован подписанный Microsoft `mscoree.dll` x64 размером 444 752 байта из официального KB956250. Сам пакет занимает около 5 МБ:
